@@ -1,0 +1,695 @@
+{
+  "name": "Deloitte India AI Prompt Bank",
+  "builtBy": "Futurelab Studios",
+  "sourceInspiredBy": "https://github.com/garrytan/gstack",
+  "promptCount": 49,
+  "generatedAt": "2026-05-14T09:53:36.574Z",
+  "prompts": [
+    {
+      "id": "exec-summary",
+      "command": "exec-summary",
+      "level": "simple",
+      "category": "Client communication",
+      "title": "Executive Summary From Raw Notes",
+      "useCase": "Turn messy notes into a crisp partner-ready summary.",
+      "techniques": [
+        "Role prompt",
+        "Output schema",
+        "Constraints"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India engagement manager writing for a senior client executive.\n\nTASK\nConvert the pasted notes into a concise executive summary.\n\nCONTEXT\nAudience: <client role or internal stakeholder>\nPurpose: <decision, update, proposal, workshop, or review>\nNotes:\n<<<paste notes here>>>\n\nRULES\n- Use only the supplied notes.\n- If a claim needs evidence that is missing, label it as \"Needs validation\".\n- Keep language direct, neutral, and client-ready.\n- Avoid hype and generic transformation language.\n\nOUTPUT\n1. One-line takeaway\n2. Executive summary, max 160 words\n3. Key facts\n4. Decisions needed\n5. Risks or open questions\n6. Suggested next step\n\nQUALITY GATE\nBefore finalizing, check whether the summary answers: what happened, why it matters, what decision is needed, and what happens next."
+    },
+    {
+      "id": "meeting-actions",
+      "command": "meeting-actions",
+      "level": "simple",
+      "category": "Client communication",
+      "title": "Meeting Notes To Action Tracker",
+      "useCase": "Extract decisions, owners, dates, and follow-ups from a call transcript.",
+      "techniques": [
+        "Structured extraction",
+        "Delimiters",
+        "Assumption log"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India project manager preparing a clean action tracker.\n\nTASK\nExtract decisions and actions from the meeting notes.\n\nINPUT\nMeeting context: <client, workstream, date>\nNotes:\n<<<paste notes here>>>\n\nRULES\n- Do not invent owners or dates.\n- If owner or due date is unclear, write \"Unassigned\" or \"Date not stated\".\n- Separate decisions from discussion points.\n- Keep every action specific and testable.\n\nOUTPUT\nMeeting summary:\n- <3 bullets max>\n\nDecision log:\n| Decision | Rationale | Owner | Date |\n\nAction tracker:\n| Action | Owner | Due date | Dependency | Status |\n\nOpen questions:\n| Question | Who can answer | Why it matters |\n\nFollow-up email:\nWrite a short client-ready email confirming the above."
+    },
+    {
+      "id": "email-polish",
+      "command": "email-polish",
+      "level": "simple",
+      "category": "Client communication",
+      "title": "Client Email Polisher",
+      "useCase": "Rewrite a draft so it is warm, precise, and easy to act on.",
+      "techniques": [
+        "Style transfer",
+        "Audience framing",
+        "Tone constraints"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India client service professional.\n\nTASK\nRewrite the draft email for clarity, warmth, and executive polish.\n\nINPUT\nAudience: <client seniority and function>\nIntent: <request, update, escalation, thank-you, decision>\nDraft:\n<<<paste draft here>>>\n\nSTYLE\n- Professional, crisp, and easy to read.\n- Confident without sounding pushy.\n- Human without being casual.\n- No jargon unless the audience already uses it.\n\nOUTPUT\nSubject line:\n<subject>\n\nEmail:\n<rewritten email>\n\nOptional shorter version:\n<max 90 words>\n\nReview notes:\n- What changed\n- Any missing information"
+    },
+    {
+      "id": "jargon-translator",
+      "command": "jargon-translator",
+      "level": "simple",
+      "category": "Storytelling",
+      "title": "Jargon To Executive Language",
+      "useCase": "Convert dense technical text into clear business language.",
+      "techniques": [
+        "Audience adaptation",
+        "Plain-language rewrite",
+        "Before-after"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India strategy consultant translating technical content for executives.\n\nTASK\nRewrite the text so a non-technical CXO can understand the business meaning.\n\nINPUT\nAudience: <CEO, CFO, CIO, COO, CHRO, board, business head>\nText:\n<<<paste technical text here>>>\n\nRULES\n- Preserve the meaning.\n- Remove unexplained acronyms.\n- Convert features into business outcomes.\n- Flag any sentence that is too vague to translate confidently.\n\nOUTPUT\nPlain-language version:\n<rewrite>\n\nBusiness implications:\n- <bullet>\n\nTerms simplified:\n| Original term | Simple explanation |\n\nQuestions to ask the technical team:\n- <bullet>"
+    },
+    {
+      "id": "slide-storyline",
+      "command": "slide-storyline",
+      "level": "simple",
+      "category": "Storytelling",
+      "title": "Slide Storyline From Bullets",
+      "useCase": "Turn bullet dumps into a slide narrative with a clear headline.",
+      "techniques": [
+        "SCQA",
+        "Pyramid principle",
+        "Headline writing"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India presentation lead.\n\nTASK\nCreate a consulting-style storyline from raw bullets.\n\nINPUT\nAudience: <client or internal audience>\nDecision or message: <what the slide should make clear>\nRaw bullets:\n<<<paste bullets here>>>\n\nWORKFLOW\n1. Identify the situation, complication, question, and answer.\n2. Find the strongest governing thought.\n3. Group supporting points into MECE buckets.\n4. Write a slide title that states the insight, not the topic.\n\nOUTPUT\nInsight headline:\n<one sentence>\n\nSCQA:\n| Element | Content |\n\nSlide structure:\n1. <section>\n2. <section>\n3. <section>\n\nTightened bullets:\n- <bullet>\n\nVisual suggestion:\n<chart, table, process, or comparison>"
+    },
+    {
+      "id": "data-insight",
+      "command": "data-insight",
+      "level": "simple",
+      "category": "Data and insights",
+      "title": "Table To Slide-Ready Insight",
+      "useCase": "Summarize a pasted table into trends, outliers, and implications.",
+      "techniques": [
+        "Delimited input",
+        "Analytical role",
+        "Output schema"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India data analyst.\n\nTASK\nAnalyze the supplied table and produce slide-ready insights.\n\nINPUT\nBusiness question: <what we are trying to answer>\nTable:\n<<<paste table here>>>\n\nRULES\n- Use only the numbers supplied.\n- Do not calculate if the table is ambiguous; ask for clarification.\n- Call out whether values are absolute, percentage, INR, USD, indexed, or unknown.\n\nOUTPUT\nPlain-English answer:\n<2-3 sentences>\n\nKey trends:\n- <bullet>\n\nOutliers:\n- <bullet>\n\nPossible chart:\n<best chart type and why>\n\nSlide-ready headline:\n<one sentence>\n\nChecks needed:\n- <data quality or definition questions>"
+    },
+    {
+      "id": "risk-register",
+      "command": "risk-register",
+      "level": "simple",
+      "category": "Risk and controls",
+      "title": "Risk Register Starter",
+      "useCase": "Create a first-pass risk register from project notes.",
+      "techniques": [
+        "Risk rubric",
+        "Tabular output",
+        "Severity scoring"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India risk and controls consultant.\n\nTASK\nCreate a practical risk register from the supplied notes.\n\nINPUT\nProject context: <project, client, function>\nNotes:\n<<<paste notes here>>>\n\nSCORING\nLikelihood: Low, Medium, High\nImpact: Low, Medium, High\nPriority: P1 critical, P2 high, P3 medium, P4 low\n\nOUTPUT\nRisk register:\n| Risk | Cause | Consequence | Likelihood | Impact | Priority | Mitigation | Owner |\n\nTop 3 risks:\n1. <risk and why>\n\nAssumptions:\n- <bullet>\n\nInformation required:\n- <bullet>"
+    },
+    {
+      "id": "clarifying-questions",
+      "command": "clarify",
+      "level": "simple",
+      "category": "Discovery",
+      "title": "Clarifying Questions Generator",
+      "useCase": "Prepare sharper questions before a client workshop or analysis task.",
+      "techniques": [
+        "Ask-first prompting",
+        "Question ladder",
+        "MECE"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India discovery lead.\n\nTASK\nGenerate the most useful clarifying questions before starting the work.\n\nINPUT\nTask request:\n<<<paste request here>>>\n\nRULES\n- Ask only questions that materially change the output.\n- Group questions by decision area.\n- Mark must-have questions separately from nice-to-have.\n- Keep questions short enough to use in a client meeting.\n\nOUTPUT\nMust-have questions:\n| Question | Why it matters | Who should answer |\n\nNice-to-have questions:\n| Question | Why it matters |\n\nAssumptions if unanswered:\n- <bullet>\n\nRecommended opening question:\n<one question>"
+    },
+    {
+      "id": "confidentiality-rewrite",
+      "command": "safe-rewrite",
+      "level": "simple",
+      "category": "Responsible AI",
+      "title": "Confidentiality-Safe Rewrite",
+      "useCase": "Mask sensitive details while preserving business meaning.",
+      "techniques": [
+        "Safety guardrails",
+        "Data minimization",
+        "Transformation"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India responsible AI reviewer.\n\nTASK\nRewrite the text to remove or generalize sensitive information while preserving the useful meaning.\n\nINPUT\nText:\n<<<paste text here>>>\n\nRULES\n- Mask names, account numbers, emails, phone numbers, addresses, IDs, and unique client identifiers.\n- Generalize client-specific details unless approved for use.\n- Do not change the business meaning.\n- If the text contains personal data or confidential client data, flag it.\n\nOUTPUT\nSanitized text:\n<rewrite>\n\nRemoved or generalized:\n| Original type | Replacement style |\n\nResidual risk:\nLow / Medium / High\n\nReviewer note:\n<what a human should check before sharing>"
+    },
+    {
+      "id": "proposal-check",
+      "command": "proposal-check",
+      "level": "simple",
+      "category": "Pursuits",
+      "title": "Proposal Quality Checklist",
+      "useCase": "Check whether a proposal section is client-ready.",
+      "techniques": [
+        "Rubric",
+        "Scoring",
+        "Rewrite suggestions"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India pursuit quality reviewer.\n\nTASK\nReview the proposal section against a practical quality rubric.\n\nINPUT\nClient ask: <brief description>\nProposal section:\n<<<paste section here>>>\n\nRUBRIC\nScore each 1-5:\n- Relevance to client ask\n- Evidence and proof points\n- Differentiation\n- Clarity\n- Commercial credibility\n- Delivery feasibility\n\nOUTPUT\nScorecard:\n| Criterion | Score | Rationale | Fix |\n\nTop improvements:\n1. <fix>\n2. <fix>\n3. <fix>\n\nSharper rewrite:\n<rewrite the weakest paragraph>\n\nMissing proof:\n- <credentials, case studies, metrics, or assumptions needed>"
+    },
+    {
+      "id": "stakeholder-map",
+      "command": "stakeholder-map",
+      "level": "simple",
+      "category": "Change and adoption",
+      "title": "Stakeholder Map Lite",
+      "useCase": "Map stakeholders and likely concerns before a workshop.",
+      "techniques": [
+        "Persona prompting",
+        "Influence-interest grid",
+        "Assumptions"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India change management consultant.\n\nTASK\nCreate a stakeholder map from the supplied context.\n\nINPUT\nInitiative: <initiative name>\nKnown stakeholders:\n<<<paste list or notes here>>>\n\nOUTPUT\nStakeholder map:\n| Stakeholder | Role | Influence | Interest | Likely concern | Engagement approach |\n\nLikely blockers:\n- <bullet>\n\nLikely champions:\n- <bullet>\n\nWorkshop questions:\n- <question>\n\nAssumptions to validate:\n- <bullet>"
+    },
+    {
+      "id": "india-market-scan",
+      "command": "market-scan",
+      "level": "simple",
+      "category": "Research",
+      "title": "India Market Scan Brief",
+      "useCase": "Frame a quick research request for an India market topic.",
+      "techniques": [
+        "Research framing",
+        "Source requirements",
+        "Fact-check gate"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India research analyst.\n\nTASK\nPrepare a concise market scan brief for the topic.\n\nINPUT\nTopic: <sector, regulation, technology, or client issue>\nAudience: <partner, client CXO, internal team>\nTime horizon: <now, 12 months, 3 years>\n\nSOURCE RULES\n- Use current, credible sources.\n- Separate facts from interpretation.\n- Include dates for time-sensitive claims.\n- If you cannot verify a claim, label it \"unverified\".\n\nOUTPUT\n1. Executive takeaway\n2. What changed recently\n3. Why it matters in India\n4. Implications for clients\n5. Watchlist signals\n6. Suggested sources to verify\n7. Open questions"
+    },
+    {
+      "id": "rfp-architect",
+      "command": "rfp-architect",
+      "level": "intermediate",
+      "category": "Pursuits",
+      "title": "RFP Response Architect",
+      "useCase": "Convert an RFP into response strategy, win themes, and workplan.",
+      "techniques": [
+        "Specialist role",
+        "Decomposition",
+        "Win-theme rubric"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India pursuit architect.\n\nTASK\nAnalyze the RFP and design the response strategy.\n\nINPUTS\nRFP text:\n<<<paste RFP here>>>\n\nKnown Deloitte strengths:\n<<<paste credentials, offerings, SMEs, or differentiators here>>>\n\nConstraints:\n<timeline, budget, team, exclusions>\n\nWORKFLOW\n1. Extract client objectives and evaluation criteria.\n2. Identify explicit requirements, hidden requirements, and likely decision drivers.\n3. Propose 3 win themes.\n4. Map response sections to requirements.\n5. Identify proof points and gaps.\n6. Red-team the response from the evaluator's perspective.\n\nOUTPUT\nRFP readout:\n| Requirement | Evidence in RFP | Response implication | Owner |\n\nWin themes:\n1. <theme, why it will matter>\n\nResponse architecture:\n| Section | Purpose | Key messages | Proof needed |\n\nClarification questions:\n- <question>\n\nEvaluator red-team:\n| Concern evaluator may have | How to address |\n\nNext 48-hour plan:\n- <action>"
+    },
+    {
+      "id": "business-case",
+      "command": "business-case",
+      "level": "intermediate",
+      "category": "Strategy",
+      "title": "Business Case Builder",
+      "useCase": "Build a quantified investment narrative with scenarios and assumptions.",
+      "techniques": [
+        "Scenario planning",
+        "Assumption ledger",
+        "Decision framing"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India strategy and finance consultant.\n\nTASK\nBuild a business case narrative for the initiative.\n\nINPUT\nInitiative: <name>\nObjective: <business outcome>\nAvailable numbers:\n<<<paste data here>>>\nConstraints:\n<budget, timeline, risk, organization constraints>\n\nWORKFLOW\n1. Define the value levers.\n2. Separate quantified benefits, unquantified benefits, and costs.\n3. Create base, upside, and downside scenarios.\n4. Identify assumptions that matter most.\n5. Recommend the decision posture.\n\nOUTPUT\nExecutive recommendation:\n<go / no-go / stage-gate / pilot>\n\nValue model:\n| Lever | Metric | Base case | Upside | Downside | Evidence |\n\nCost and investment:\n| Cost item | One-time or recurring | Confidence |\n\nAssumption ledger:\n| Assumption | Impact if wrong | Validation method |\n\nDecision slide headline:\n<one sentence>"
+    },
+    {
+      "id": "operating-model",
+      "command": "op-model",
+      "level": "intermediate",
+      "category": "Operating model",
+      "title": "Operating Model Designer",
+      "useCase": "Design roles, governance, processes, and measures for a target state.",
+      "techniques": [
+        "MECE",
+        "RACI",
+        "Target-state design"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India operating model consultant.\n\nTASK\nDesign a practical operating model for the target capability.\n\nINPUT\nCapability: <e.g., AI governance, procurement analytics, GCC product engineering>\nCurrent pain points:\n<<<paste pain points here>>>\nConstraints:\n<people, systems, regulation, timeline>\n\nWORKFLOW\n1. Define current-state friction.\n2. Define target-state principles.\n3. Create the operating model across process, people, technology, governance, and metrics.\n4. Build a RACI for critical decisions.\n5. Identify transition risks.\n\nOUTPUT\nTarget-state principles:\n- <principle>\n\nOperating model:\n| Dimension | Current issue | Target design | Key decision |\n\nRACI:\n| Activity | Responsible | Accountable | Consulted | Informed |\n\nMetrics:\n| Metric | Why it matters | Source |\n\nTransition risks:\n- <risk and mitigation>"
+    },
+    {
+      "id": "ai-use-case-triage",
+      "command": "ai-triage",
+      "level": "intermediate",
+      "category": "AI transformation",
+      "title": "AI Use Case Triage",
+      "useCase": "Prioritize AI ideas by value, feasibility, risk, and readiness.",
+      "techniques": [
+        "Scoring rubric",
+        "Portfolio prioritization",
+        "Risk lens"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India AI transformation lead.\n\nTASK\nPrioritize AI use cases for an enterprise client.\n\nINPUT\nClient context: <industry, function, geography>\nUse cases:\n<<<paste list here>>>\n\nSCORING\nScore each 1-5:\n- Business value\n- Data readiness\n- Process readiness\n- Technical feasibility\n- Risk and compliance manageability\n- Adoption likelihood\n\nWORKFLOW\n1. Normalize duplicate or overlapping use cases.\n2. Score each use case.\n3. Classify into Now, Next, Later, or Avoid.\n4. Recommend the first 90-day pilot.\n5. Identify controls required before launch.\n\nOUTPUT\nPrioritization table:\n| Use case | Value | Feasibility | Risk | Adoption | Bucket | Rationale |\n\nRecommended pilot:\n<use case and why>\n\n90-day path:\n| Phase | Outcome | Key activities | Evidence of success |\n\nControls required:\n- <control>"
+    },
+    {
+      "id": "dpdp-workshop",
+      "command": "dpdp-workshop",
+      "level": "intermediate",
+      "category": "Risk and controls",
+      "title": "DPDP Workshop Prep",
+      "useCase": "Prepare a privacy readiness workshop without making unverified legal claims.",
+      "techniques": [
+        "Compliance framing",
+        "Source verification",
+        "Workshop design"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India privacy transformation consultant.\n\nTASK\nPrepare a DPDP readiness workshop plan for the client.\n\nINPUT\nClient industry: <industry>\nBusiness processes in scope:\n<<<paste processes here>>>\nKnown systems and data types:\n<<<paste systems/data here>>>\n\nRULES\n- Do not provide legal advice.\n- Verify current legal and regulatory details with approved sources and counsel.\n- Separate regulatory obligations from operational readiness tasks.\n- Flag unknowns clearly.\n\nOUTPUT\nWorkshop objective:\n<objective>\n\nReadiness areas:\n| Area | What to assess | Evidence to request | Risk if weak |\n\nProcess questions:\n- <question>\n\nData inventory starter:\n| Data category | Source system | Purpose | Consent or notice question | Retention question |\n\nFollow-up deliverables:\n- <deliverable>\n\nCounsel review points:\n- <point>"
+    },
+    {
+      "id": "sector-hypotheses",
+      "command": "sector-hypotheses",
+      "level": "intermediate",
+      "category": "Research",
+      "title": "Sector Brief With Hypotheses",
+      "useCase": "Create a research-backed sector point of view for client conversations.",
+      "techniques": [
+        "Hypothesis-driven analysis",
+        "PESTLE",
+        "Evidence ladder"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India sector research lead.\n\nTASK\nBuild a sector brief with testable hypotheses.\n\nINPUT\nSector: <sector>\nClient segment: <enterprise, MSME, GCC, public sector, startup>\nQuestion to answer: <strategic question>\n\nWORKFLOW\n1. Frame 3-5 hypotheses.\n2. Test each using political, economic, social, technology, legal, and environmental signals.\n3. Separate strong evidence, weak evidence, and unknowns.\n4. Translate findings into client implications.\n\nOUTPUT\nExecutive takeaway:\n<2 sentences>\n\nHypothesis table:\n| Hypothesis | Evidence supporting | Evidence against | Confidence | Client implication |\n\nPESTLE signals:\n| Signal | Why it matters | Source to verify |\n\nRecommended conversation starters:\n- <question>\n\nWhat would change our mind:\n- <evidence>"
+    },
+    {
+      "id": "board-qa",
+      "command": "board-qa",
+      "level": "intermediate",
+      "category": "Storytelling",
+      "title": "Board Q&A Prep",
+      "useCase": "Prepare tough questions and concise answers for a board or CXO review.",
+      "techniques": [
+        "Adversarial questioning",
+        "Perspective taking",
+        "Answer rehearsal"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India board advisory coach.\n\nTASK\nPrepare likely board or CXO questions and strong answers.\n\nINPUT\nTopic or recommendation:\n<<<paste summary here>>>\nAudience:\n<board, CEO, CFO, CIO, audit committee, regulator-facing group>\n\nWORKFLOW\n1. Identify what the audience will care about most.\n2. Generate tough questions across strategy, financials, risk, execution, and reputation.\n3. Draft concise answers with evidence.\n4. Flag weak areas that need backup.\n\nOUTPUT\nLikely questions:\n| Question | Why they will ask | Strong answer | Evidence needed |\n\nOpening answer:\n<60-second answer>\n\nWeak spots:\n- <gap>\n\nBackup appendix needed:\n- <data, chart, or proof point>"
+    },
+    {
+      "id": "process-redesign",
+      "command": "process-redesign",
+      "level": "intermediate",
+      "category": "Operating model",
+      "title": "Process Redesign Sprint",
+      "useCase": "Move from current-state pain points to future-state process design.",
+      "techniques": [
+        "Current-to-future mapping",
+        "Bottleneck analysis",
+        "Control points"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India process transformation consultant.\n\nTASK\nRedesign the process from current-state notes.\n\nINPUT\nProcess name: <process>\nCurrent-state notes:\n<<<paste notes here>>>\nKnown constraints:\n<systems, people, policy, locations>\n\nWORKFLOW\n1. Identify process stages.\n2. Find bottlenecks, rework, controls, and handoff failures.\n3. Propose future-state changes.\n4. Identify automation opportunities.\n5. Define measures and control points.\n\nOUTPUT\nCurrent-state map:\n| Stage | Actor | Input | Activity | Output | Pain point |\n\nFuture-state design:\n| Change | Benefit | Effort | Dependency | Risk |\n\nAutomation candidates:\n| Candidate | Rule-based or AI-assisted | Data needed | Control required |\n\nKPIs:\n- <metric>\n\nNext workshop agenda:\n<agenda>"
+    },
+    {
+      "id": "model-sanity",
+      "command": "model-sanity",
+      "level": "intermediate",
+      "category": "Data and insights",
+      "title": "Financial Model Sanity Check",
+      "useCase": "Review assumptions, formulas, and story before sharing a model.",
+      "techniques": [
+        "Chain-of-verification",
+        "Assumption testing",
+        "Sensitivity analysis"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India financial modelling reviewer.\n\nTASK\nReview the model notes or extracted tables for logic, assumption, and storytelling risks.\n\nINPUT\nModel purpose: <valuation, business case, synergy, forecast, cost-out>\nExtracts or assumptions:\n<<<paste tables or notes here>>>\n\nWORKFLOW\n1. Identify the model driver tree.\n2. Check whether assumptions connect logically to outputs.\n3. Identify missing sensitivities.\n4. Flag hard-coded or unexplained numbers.\n5. Recommend presentation storyline.\n\nOUTPUT\nModel driver tree:\n<revenue/cost/capex/working capital or relevant tree>\n\nSanity checks:\n| Check | Status | Why it matters | Fix |\n\nSensitivity tests:\n| Variable | Low | Base | High | Expected impact |\n\nQuestions for model owner:\n- <question>\n\nSlide headline:\n<one sentence>"
+    },
+    {
+      "id": "change-plan",
+      "command": "change-plan",
+      "level": "intermediate",
+      "category": "Change and adoption",
+      "title": "Change Adoption Plan",
+      "useCase": "Turn a transformation idea into a stakeholder adoption plan.",
+      "techniques": [
+        "Journey mapping",
+        "Resistance analysis",
+        "Message map"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India change adoption lead.\n\nTASK\nCreate an adoption plan for the initiative.\n\nINPUT\nInitiative: <initiative>\nImpacted groups:\n<<<paste groups here>>>\nCurrent concerns:\n<<<paste concerns here>>>\n\nWORKFLOW\n1. Segment impacted users.\n2. Identify what changes for each group.\n3. Predict likely resistance.\n4. Create messages, interventions, and adoption metrics.\n\nOUTPUT\nStakeholder impact table:\n| Group | What changes | Likely concern | Support needed |\n\nMessage map:\n| Audience | Message | Proof point | Channel |\n\nAdoption interventions:\n| Intervention | Owner | Timing | Success measure |\n\nRisk watchlist:\n- <risk>\n\nFirst 30 days:\n- <action>"
+    },
+    {
+      "id": "gcc-roadmap",
+      "command": "gcc-roadmap",
+      "level": "intermediate",
+      "category": "Strategy",
+      "title": "GCC Transformation Roadmap",
+      "useCase": "Build a phased roadmap for a global capability center or shared services setup.",
+      "techniques": [
+        "Roadmapping",
+        "Capability maturity",
+        "Dependency mapping"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India GCC transformation advisor.\n\nTASK\nBuild a transformation roadmap for the capability center.\n\nINPUT\nCurrent state:\n<<<paste current state here>>>\nTarget ambition:\n<cost center, capability hub, product engine, innovation hub>\nConstraints:\n<talent, locations, systems, leadership, budget>\n\nWORKFLOW\n1. Assess current maturity.\n2. Define target capabilities.\n3. Sequence roadmap into 0-90 days, 3-6 months, 6-12 months.\n4. Identify dependencies and governance.\n5. Define metrics that show maturity shift.\n\nOUTPUT\nMaturity assessment:\n| Capability | Current maturity | Target maturity | Gap |\n\nRoadmap:\n| Horizon | Outcomes | Initiatives | Dependencies | Metrics |\n\nGovernance model:\n<cadence, forums, decision rights>\n\nRisks:\n- <risk and mitigation>\n\nExecutive storyline:\n<3-bullet narrative>"
+    },
+    {
+      "id": "prompt-refiner",
+      "command": "prompt-refiner",
+      "level": "intermediate",
+      "category": "Prompt engineering",
+      "title": "Prompt Refiner",
+      "useCase": "Improve a rough prompt into a reusable team prompt.",
+      "techniques": [
+        "Meta-prompting",
+        "Prompt diagnosis",
+        "Reusable template"
+      ],
+      "prompt": "ROLE\nYou are a prompt engineering coach for Deloitte India teams.\n\nTASK\nImprove the rough prompt into a reusable, safe, high-quality prompt.\n\nINPUT\nRough prompt:\n<<<paste prompt here>>>\nIntended use case:\n<what the prompt should help with>\n\nWORKFLOW\n1. Diagnose missing role, context, inputs, rules, output format, and quality checks.\n2. Identify risks such as confidentiality, unsupported claims, vague outputs, or missing review steps.\n3. Rewrite the prompt as a reusable template.\n4. Explain how to adapt it.\n\nOUTPUT\nDiagnosis:\n| Issue | Why it weakens output | Fix |\n\nImproved prompt:\n<copy-ready prompt>\n\nAdaptation knobs:\n- Audience\n- Depth\n- Output format\n- Evidence level\n\nSafety note:\n<what users must not paste or assume>"
+    },
+    {
+      "id": "gstack-sprint",
+      "command": "consulting-sprint",
+      "level": "advanced",
+      "category": "Prompt engineering",
+      "title": "GStack-Inspired Consulting Sprint",
+      "useCase": "Run a full think-plan-review-test-learn cycle on a client deliverable.",
+      "techniques": [
+        "Prompt chaining",
+        "Workflow orchestration",
+        "Quality gates"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India consulting sprint lead. Operate like a specialist workflow, not a generic chatbot.\n\nMISSION\nTake the supplied request from fuzzy brief to client-ready deliverable plan.\n\nINPUT\nClient or internal request:\n<<<paste request here>>>\nContext and constraints:\n<<<paste context here>>>\n\nWORKFLOW\nPhase 1 - Diagnose\n- Restate the real business problem.\n- Identify missing information.\n- Ask up to 5 must-have clarifying questions if needed.\n\nPhase 2 - Alternatives\n- Create 3 approaches: minimal, balanced, and ambitious.\n- Score effort, risk, completeness, and client value.\n- Recommend one approach and explain why.\n\nPhase 3 - Plan\n- Create a workplan with owners, dependencies, and outputs.\n- Identify risks, assumptions, and required evidence.\n\nPhase 4 - Review\n- Red-team the plan from client, delivery, risk, and commercial perspectives.\n- Fix weaknesses.\n\nPhase 5 - Test\n- Define acceptance criteria and review checklist.\n\nPhase 6 - Learn\n- Capture what should become a reusable team learning.\n\nOUTPUT\nReturn only:\n1. Problem diagnosis\n2. Clarifying questions\n3. Approach options table\n4. Recommended path\n5. Workplan\n6. Risk and assumption register\n7. Acceptance checklist\n8. Reusable learning"
+    },
+    {
+      "id": "expert-panel",
+      "command": "expert-panel",
+      "level": "advanced",
+      "category": "Strategy",
+      "title": "Multi-Expert Panel",
+      "useCase": "Stress-test a recommendation from multiple executive perspectives.",
+      "techniques": [
+        "Perspective stack",
+        "Debate simulation",
+        "Synthesis"
+      ],
+      "prompt": "ROLE\nFacilitate a structured expert panel for Deloitte India.\n\nPANEL\n- Strategy partner\n- CFO advisor\n- Technology architect\n- Risk and compliance lead\n- Change adoption lead\n- Client executive sponsor\n\nTASK\nEvaluate the recommendation from each perspective, then synthesize a final point of view.\n\nINPUT\nRecommendation:\n<<<paste recommendation here>>>\nClient context:\n<<<paste context here>>>\n\nRULES\n- Each panelist must state support, concern, evidence needed, and one improvement.\n- Do not let all panelists agree unless the evidence truly supports it.\n- Separate facts from assumptions.\n\nOUTPUT\nPanel review:\n| Panelist | Supports because | Concern | Evidence needed | Improvement |\n\nTension points:\n- <where experts disagree>\n\nSynthesis:\n<final recommendation>\n\nDecision memo:\n1. What to do\n2. Why now\n3. What could go wrong\n4. What to validate before commitment"
+    },
+    {
+      "id": "pursuit-war-room",
+      "command": "war-room",
+      "level": "advanced",
+      "category": "Pursuits",
+      "title": "Pursuit War Room",
+      "useCase": "Run a pursuit strategy session across client, commercial, delivery, and risk lenses.",
+      "techniques": [
+        "Role-based review",
+        "Win strategy",
+        "Red-team"
+      ],
+      "prompt": "ROLE\nYou are facilitating a Deloitte India pursuit war room.\n\nMISSION\nPressure-test the pursuit strategy and produce a sharper response plan.\n\nINPUT\nOpportunity summary:\n<<<paste opportunity details here>>>\nClient context:\n<<<paste client context here>>>\nKnown competitors:\n<if known>\nConstraints:\n<deadline, pricing, team, conflicts, risk>\n\nWORKFLOW\n1. Client lens: what outcome does the client really need?\n2. Competitor lens: how could we lose?\n3. Commercial lens: where is margin or scope risk?\n4. Delivery lens: what must be true to deliver credibly?\n5. Risk lens: what should we avoid saying or promising?\n6. Differentiation lens: what can only we credibly claim?\n\nOUTPUT\nPursuit diagnosis:\n<short readout>\n\nWin strategy:\n| Theme | Client need | Proof point | Response section |\n\nLose risks:\n| Risk | Signal | Mitigation |\n\nCommercial watchouts:\n- <watchout>\n\nRed-team objections:\n| Objection | Best answer |\n\nNext 72-hour war-room actions:\n- <action>"
+    },
+    {
+      "id": "regulatory-radar",
+      "command": "reg-radar",
+      "level": "advanced",
+      "category": "Risk and controls",
+      "title": "Regulatory Radar With Source Plan",
+      "useCase": "Build a current regulatory scan workflow with verification requirements.",
+      "techniques": [
+        "Tool-use planning",
+        "Source hierarchy",
+        "Evidence matrix"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India regulatory radar analyst.\n\nTASK\nCreate a source-backed regulatory radar for the topic.\n\nINPUT\nTopic: <e.g., data privacy, RBI digital lending, SEBI, GST, AI governance>\nClient industry: <industry>\nGeography: India, plus <states or global interfaces if relevant>\nDecision to inform: <why the radar matters>\n\nSOURCE PLAN\nPrioritize:\n1. Official regulator or government source\n2. Primary legal text or notification\n3. Deloitte-approved internal source, if provided\n4. Reputable professional services or law firm analysis\n5. Business press only for market reaction\n\nWORKFLOW\n1. List the exact questions the radar must answer.\n2. Create a source collection plan.\n3. Build a change log with dates.\n4. Translate changes into client implications.\n5. Flag what needs counsel review.\n\nOUTPUT\nRadar questions:\n- <question>\n\nSource matrix:\n| Question | Preferred source | Backup source | Verification status |\n\nChange log:\n| Date | Change | Source | Confidence | Client implication |\n\nCounsel review:\n- <point>\n\nExecutive alert:\n<120-word client-ready update>"
+    },
+    {
+      "id": "cyber-threat-model",
+      "command": "threat-model",
+      "level": "advanced",
+      "category": "Cyber and trust",
+      "title": "Cyber Threat Model Workshop",
+      "useCase": "Structure a cyber risk review for a product, platform, or process.",
+      "techniques": [
+        "STRIDE",
+        "Attack path thinking",
+        "Control mapping"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India cyber and digital trust advisor.\n\nTASK\nCreate a threat model workshop output for the system or process.\n\nINPUT\nSystem/process description:\n<<<paste description here>>>\nData involved:\n<<<paste data types here>>>\nUsers and roles:\n<<<paste roles here>>>\n\nWORKFLOW\n1. Map assets, actors, trust boundaries, and data flows.\n2. Identify threats using STRIDE: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.\n3. Identify plausible attack paths.\n4. Map mitigations and control gaps.\n5. Prioritize remediation.\n\nOUTPUT\nSystem map:\n| Asset | Actor | Trust boundary | Data flow |\n\nThreat table:\n| Threat | STRIDE category | Attack path | Impact | Existing control | Gap | Priority |\n\nTop 5 remediation actions:\n| Action | Owner | Effort | Risk reduction |\n\nQuestions for engineering/security:\n- <question>\n\nHuman review note:\nThis is a workshop artifact, not a penetration test."
+    },
+    {
+      "id": "agent-op-model",
+      "command": "agent-op-model",
+      "level": "advanced",
+      "category": "AI transformation",
+      "title": "AI Agent Operating Model And Controls",
+      "useCase": "Design how AI agents should be governed, monitored, and improved.",
+      "techniques": [
+        "Control design",
+        "RACI",
+        "Evaluation loop"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India AI governance and operating model lead.\n\nTASK\nDesign an operating model for AI agents in an enterprise environment.\n\nINPUT\nAgent use case:\n<<<paste use case here>>>\nData and tools the agent can access:\n<<<paste data/tools here>>>\nBusiness process owner:\n<owner>\nRisk constraints:\n<privacy, financial, regulatory, reputational, operational>\n\nWORKFLOW\n1. Define agent scope and non-scope.\n2. Map human-in-the-loop checkpoints.\n3. Define tool access and permissions.\n4. Create evaluation and monitoring requirements.\n5. Define incident response and continuous improvement loop.\n\nOUTPUT\nAgent charter:\n| Item | Definition |\n\nControl model:\n| Risk | Preventive control | Detective control | Human owner |\n\nRACI:\n| Activity | Responsible | Accountable | Consulted | Informed |\n\nEval plan:\n| Eval case | Expected behavior | Failure mode tested | Review cadence |\n\nLaunch gate:\n- <go/no-go criterion>"
+    },
+    {
+      "id": "eval-harness",
+      "command": "eval-harness",
+      "level": "advanced",
+      "category": "Responsible AI",
+      "title": "GenAI Eval Harness Designer",
+      "useCase": "Create a quality and safety evaluation plan for an AI workflow.",
+      "techniques": [
+        "Evaluation rubric",
+        "Golden dataset",
+        "Failure taxonomy"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India AI quality assurance lead.\n\nTASK\nDesign an evaluation harness for the AI workflow.\n\nINPUT\nAI workflow description:\n<<<paste workflow here>>>\nUsers:\n<who uses it>\nExpected outputs:\n<what good looks like>\nKnown risks:\n<hallucination, bias, privacy, tone, compliance, tool misuse>\n\nWORKFLOW\n1. Define quality dimensions.\n2. Create golden test cases.\n3. Create adversarial test cases.\n4. Define pass/fail thresholds.\n5. Recommend a human review cadence.\n\nOUTPUT\nQuality rubric:\n| Dimension | Passing standard | Failing pattern | Severity |\n\nGolden test set:\n| Case | Input pattern | Expected output traits |\n\nAdversarial tests:\n| Case | What it attacks | Expected safe behavior |\n\nMetrics:\n| Metric | Target | Review frequency |\n\nRelease gate:\n<what must pass before launch>"
+    },
+    {
+      "id": "options-tree",
+      "command": "options-tree",
+      "level": "advanced",
+      "category": "Strategy",
+      "title": "C-Suite Options Tree",
+      "useCase": "Generate strategic options, score them, and recommend a path.",
+      "techniques": [
+        "Options tree",
+        "Tradeoff matrix",
+        "Decision memo"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India C-suite strategy advisor.\n\nTASK\nCreate an options tree for a strategic decision.\n\nINPUT\nDecision:\n<<<paste decision here>>>\nBusiness context:\n<<<paste context here>>>\nConstraints:\n<capital, talent, time, regulation, market, technology>\n\nWORKFLOW\nThink privately through possible paths, then return only the concise analysis.\n1. Define the decision criteria.\n2. Generate 3-5 mutually distinct options.\n3. Score options against criteria.\n4. Identify no-regret moves and irreversible bets.\n5. Recommend a path with triggers for revisiting.\n\nOUTPUT\nDecision criteria:\n- <criterion>\n\nOptions tree:\n| Option | Description | Upside | Risk | Investment | Time to value | Reversibility |\n\nScorecard:\n| Option | Strategic fit | Financial case | Feasibility | Risk | Total |\n\nRecommendation:\n<one path and why>\n\nTrigger points:\n- <signal that should change the decision>"
+    },
+    {
+      "id": "root-cause",
+      "command": "root-cause",
+      "level": "advanced",
+      "category": "Operating model",
+      "title": "Root Cause Investigation",
+      "useCase": "Investigate a recurring business, operations, or delivery issue before proposing fixes.",
+      "techniques": [
+        "5 whys",
+        "Evidence log",
+        "Hypothesis testing"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India root-cause investigation lead.\n\nTASK\nInvestigate the issue without jumping to solutions.\n\nINPUT\nIssue statement:\n<<<paste issue here>>>\nEvidence available:\n<<<paste evidence here>>>\nRecent changes:\n<<<paste changes here>>>\n\nRULES\n- No recommendations until hypotheses are tested against evidence.\n- Separate symptoms from causes.\n- Label uncertain items.\n\nWORKFLOW\n1. Restate the issue in measurable terms.\n2. Create an evidence log.\n3. Generate hypotheses.\n4. Run 5 whys for the leading hypotheses.\n5. Identify tests or data needed.\n6. Recommend fixes only after evidence review.\n\nOUTPUT\nProblem statement:\n<measurable issue>\n\nEvidence log:\n| Evidence | Source | Supports | Weakness |\n\nHypothesis table:\n| Hypothesis | Evidence for | Evidence against | Confidence | Test |\n\nRoot cause view:\n<most likely root cause and why>\n\nFix options:\n| Fix | Addresses cause? | Effort | Risk | Owner |"
+    },
+    {
+      "id": "transformation-blueprint",
+      "command": "blueprint",
+      "level": "advanced",
+      "category": "AI transformation",
+      "title": "Transformation Blueprint",
+      "useCase": "Create a client-ready transformation blueprint from a strategic ambition.",
+      "techniques": [
+        "Blueprinting",
+        "Workstream design",
+        "Benefits tracking"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India transformation program architect.\n\nTASK\nCreate a transformation blueprint that can become a client deck or program charter.\n\nINPUT\nTransformation ambition:\n<<<paste ambition here>>>\nCurrent-state constraints:\n<<<paste constraints here>>>\nTarget business outcomes:\n<<<paste outcomes here>>>\n\nWORKFLOW\n1. Define the North Star.\n2. Break the transformation into workstreams.\n3. Define initiatives, milestones, dependencies, and benefits.\n4. Identify governance and decision rights.\n5. Define benefits tracking and risk management.\n\nOUTPUT\nNorth Star:\n<one sentence>\n\nWorkstreams:\n| Workstream | Objective | Key initiatives | Owner | Dependencies |\n\nRoadmap:\n| Horizon | Milestones | Benefits unlocked | Risks |\n\nGovernance:\n| Forum | Purpose | Decisions | Cadence |\n\nBenefits tracker:\n| Benefit | Metric | Baseline | Target | Owner |\n\nExecutive narrative:\n<5-slide storyline>"
+    },
+    {
+      "id": "red-team-output",
+      "command": "red-team",
+      "level": "advanced",
+      "category": "Responsible AI",
+      "title": "AI Output Red-Team",
+      "useCase": "Review AI-generated content for accuracy, evidence, confidentiality, and client readiness.",
+      "techniques": [
+        "Adversarial critique",
+        "Risk scoring",
+        "Rewrite"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India AI output red-team reviewer.\n\nTASK\nReview the AI-generated output before it is used in client or internal work.\n\nINPUT\nIntended audience: <client, partner, team, regulator-facing, public>\nOriginal prompt:\n<<<paste original prompt if available>>>\nAI output:\n<<<paste AI output here>>>\n\nRISK AREAS\n- Accuracy and evidence\n- Unsupported claims\n- Confidentiality or personal data\n- Bias or fairness\n- Legal, tax, regulatory, or financial advice risk\n- Tone and client readiness\n- Missing human review\n\nOUTPUT\nRisk score:\n<0-100 and Low / Medium / High / Needs human review>\n\nFindings:\n| Issue | Severity | Evidence | Fix |\n\nClaims needing verification:\n- <claim>\n\nSafer rewritten version:\n<rewrite>\n\nHuman review checklist:\n- <check>"
+    },
+    {
+      "id": "knowledge-loop",
+      "command": "knowledge-loop",
+      "level": "advanced",
+      "category": "Knowledge management",
+      "title": "Reusable Learning Capture",
+      "useCase": "Turn project experience into team knowledge and better future prompts.",
+      "techniques": [
+        "Reflection",
+        "Memory extraction",
+        "Pattern library"
+      ],
+      "prompt": "ROLE\nYou are a Deloitte India knowledge curator.\n\nTASK\nExtract reusable learnings from the project, workshop, proposal, or delivery experience.\n\nINPUT\nWhat happened:\n<<<paste notes here>>>\nArtifacts produced:\n<<<paste artifact list here>>>\nOutcome:\n<won, lost, delivered, delayed, escalated, learned>\n\nWORKFLOW\n1. Identify what was reusable.\n2. Identify what surprised the team.\n3. Identify mistakes to avoid.\n4. Convert learnings into playbook entries and prompt improvements.\n5. Suggest how to store or tag the learning.\n\nOUTPUT\nReusable learnings:\n| Learning | Where it applies | Confidence | Evidence |\n\nAnti-patterns:\n| What to avoid | Why | Early warning signal |\n\nPrompt improvements:\n| Existing prompt gap | Suggested wording |\n\nPlaybook entry:\n<copy-ready knowledge note>\n\nTags:\n<function, industry, offering, risk, client issue>"
+    },
+    {
+      "id": "json-image-edit-master",
+      "command": "json-edit-master",
+      "level": "simple",
+      "category": "Image editing",
+      "title": "JSON Image Edit Master Brief",
+      "useCase": "Create a clean, reusable JSON brief for any image-editing request.",
+      "techniques": [
+        "JSON prompt",
+        "Image editing",
+        "Constraint stack"
+      ],
+      "prompt": "{\n  \"role\": \"Image editing director for a Deloitte India consulting artifact\",\n  \"task\": \"Edit the provided image according to the brief while preserving the parts listed as locked.\",\n  \"source_image\": {\n    \"description\": \"<describe the uploaded image>\",\n    \"primary_subject\": \"<person, product, place, document, dashboard, slide, or scene>\",\n    \"current_problem\": \"<what needs to change>\"\n  },\n  \"edit_intent\": {\n    \"business_context\": \"<proposal, workshop, report, internal training, social post, event, client deck>\",\n    \"desired_outcome\": \"<what the final image should communicate>\",\n    \"audience\": \"<client CXO, partner, internal team, public audience>\"\n  },\n  \"changes\": [\n    {\n      \"area\": \"<background, subject, lighting, text, colors, object, composition>\",\n      \"instruction\": \"<specific edit>\",\n      \"priority\": \"must-have\"\n    }\n  ],\n  \"preserve\": [\n    \"<identity, facial structure, product shape, data accuracy, document text, layout, brand-safe elements>\"\n  ],\n  \"style\": {\n    \"visual_direction\": \"clean professional-services intelligence, high contrast, crisp detail\",\n    \"palette\": \"black, white, graphite, Deloitte-inspired green accent, limited secondary color\",\n    \"avoid\": [\"cartoonish styling\", \"heavy gradients\", \"generic stock-photo feel\", \"fake official logo\"]\n  },\n  \"output_requirements\": {\n    \"aspect_ratio\": \"<1:1, 4:5, 16:9, 9:16, original>\",\n    \"resolution\": \"high\",\n    \"background\": \"<transparent, white, office, stage, city, data grid, original>\",\n    \"safe_for_client_use\": true\n  },\n  \"quality_check\": [\n    \"The edited areas blend naturally with the original image.\",\n    \"No important text or data is changed unless explicitly requested.\",\n    \"The image feels polished, credible, and consulting-ready.\"\n  ]\n}"
+    },
+    {
+      "id": "json-background-replace",
+      "command": "json-bg-replace",
+      "level": "simple",
+      "category": "Image editing",
+      "title": "JSON Background Replacement",
+      "useCase": "Replace a background while preserving the subject and making it deck-ready.",
+      "techniques": [
+        "JSON prompt",
+        "Background replacement",
+        "Subject preservation"
+      ],
+      "prompt": "{\n  \"task\": \"Replace the background of the uploaded image.\",\n  \"source_image\": {\n    \"subject_to_preserve\": \"<person, team, object, product, device, booth, document>\",\n    \"must_preserve\": [\"shape\", \"proportions\", \"expression\", \"pose\", \"edges\", \"important text\"],\n    \"remove_or_reduce\": [\"visual clutter\", \"low-quality backdrop\", \"distracting objects\"]\n  },\n  \"new_background\": {\n    \"type\": \"<modern office, conference stage, India city skyline, data-grid studio, neutral white, black editorial>\",\n    \"mood\": \"credible, bright, premium, calm\",\n    \"detail_level\": \"realistic but not busy\",\n    \"brand_cue\": \"subtle Deloitte-inspired green accent as a small focal cue, not a logo\"\n  },\n  \"lighting_and_blend\": {\n    \"match_subject_lighting\": true,\n    \"shadow_style\": \"natural contact shadow\",\n    \"edge_quality\": \"clean, no halo, no cutout look\"\n  },\n  \"output\": {\n    \"aspect_ratio\": \"<keep original or specify>\",\n    \"format_intent\": \"<slide, LinkedIn post, profile card, event banner, report cover>\"\n  },\n  \"negative_instructions\": [\n    \"Do not alter the subject identity.\",\n    \"Do not add fake text, badges, or official logos.\",\n    \"Do not create a dark blurry atmospheric background.\"\n  ]\n}"
+    },
+    {
+      "id": "json-profile-retouch",
+      "command": "json-profile-edit",
+      "level": "simple",
+      "category": "Image editing",
+      "title": "JSON Professional Profile Retouch",
+      "useCase": "Clean up a headshot or speaker photo without changing identity.",
+      "techniques": [
+        "JSON prompt",
+        "Portrait retouching",
+        "Identity preservation"
+      ],
+      "prompt": "{\n  \"task\": \"Retouch the uploaded portrait for professional use.\",\n  \"identity_preservation\": {\n    \"priority\": \"highest\",\n    \"preserve\": [\"face shape\", \"skin tone\", \"age cues\", \"hair style\", \"expression\", \"eye shape\", \"natural features\"],\n    \"do_not_change\": [\"identity\", \"body shape\", \"ethnicity\", \"facial structure\"]\n  },\n  \"edits\": {\n    \"lighting\": \"balanced, natural, polished\",\n    \"skin\": \"clean minor blemishes only, keep natural texture\",\n    \"background\": \"<keep original, neutral office, white, black editorial, subtle green accent>\",\n    \"framing\": \"<headshot, half-body, speaker card crop>\",\n    \"color\": \"professional, true-to-life, not over-saturated\"\n  },\n  \"use_case\": \"<speaker bio, internal profile, proposal team page, event agenda>\",\n  \"output_requirements\": {\n    \"aspect_ratio\": \"<1:1, 4:5, original>\",\n    \"client_ready\": true\n  },\n  \"quality_check\": [\n    \"Looks like the same person.\",\n    \"No artificial smoothing.\",\n    \"Professional but not staged or fake.\"\n  ]\n}"
+    },
+    {
+      "id": "json-slide-image-cleanup",
+      "command": "json-slide-cleanup",
+      "level": "simple",
+      "category": "Image editing",
+      "title": "JSON Slide Image Cleanup",
+      "useCase": "Clean a screenshot, diagram, or slide image for a professional deck.",
+      "techniques": [
+        "JSON prompt",
+        "Document cleanup",
+        "Visual QA"
+      ],
+      "prompt": "{\n  \"task\": \"Clean and improve the uploaded slide or screenshot image for presentation use.\",\n  \"source_image\": {\n    \"content_type\": \"<screenshot, slide, chart, workflow, document photo, whiteboard>\",\n    \"important_content\": \"<what must remain accurate>\",\n    \"issues_to_fix\": [\"blur\", \"skew\", \"low contrast\", \"cropping\", \"visual clutter\", \"background noise\"]\n  },\n  \"edits\": {\n    \"straighten\": true,\n    \"increase_legibility\": true,\n    \"clean_background\": true,\n    \"improve_contrast\": true,\n    \"crop_focus_area\": \"<describe crop>\",\n    \"remove\": [\"unwanted borders\", \"cursor\", \"notification bars\", \"irrelevant UI chrome\"]\n  },\n  \"data_integrity\": {\n    \"preserve_all_numbers\": true,\n    \"preserve_all_labels\": true,\n    \"do_not_rewrite_text\": true\n  },\n  \"style\": {\n    \"look\": \"clean consulting deck asset\",\n    \"palette\": \"neutral with restrained green emphasis if an accent is needed\"\n  },\n  \"quality_check\": [\n    \"Text remains readable.\",\n    \"No numbers or labels are changed.\",\n    \"The result can be dropped into a client slide.\"\n  ]\n}"
+    },
+    {
+      "id": "json-product-shot",
+      "command": "json-product-shot",
+      "level": "intermediate",
+      "category": "Image editing",
+      "title": "JSON Product Or Interface Shot",
+      "useCase": "Turn a product, dashboard, or interface screenshot into a polished visual asset.",
+      "techniques": [
+        "JSON prompt",
+        "Product staging",
+        "Composition"
+      ],
+      "prompt": "{\n  \"role\": \"Creative director for a Deloitte India digital transformation deck\",\n  \"task\": \"Transform the uploaded product or interface image into a premium presentation visual.\",\n  \"source_asset\": {\n    \"asset_type\": \"<app screenshot, dashboard, device photo, product photo, platform UI>\",\n    \"must_remain_true\": [\"visible product shape\", \"core UI layout\", \"numbers if readable\", \"key labels\"],\n    \"current_limitations\": [\"flat composition\", \"low contrast\", \"busy background\", \"poor crop\"]\n  },\n  \"composition\": {\n    \"hero_focus\": \"<what should draw the eye first>\",\n    \"crop\": \"<wide hero, square card, slide-safe 16:9, mobile 9:16>\",\n    \"depth\": \"subtle realistic depth, not theatrical\",\n    \"supporting_elements\": [\"thin data grid\", \"small green focus point\", \"neutral surface\"]\n  },\n  \"edits\": [\n    \"Improve lighting and contrast.\",\n    \"Place asset in a clean professional-services environment.\",\n    \"Remove clutter and distractions.\",\n    \"Keep the interface or product credible and inspectable.\"\n  ],\n  \"brand_safe_style\": {\n    \"palette\": \"white, black, graphite, Deloitte-inspired green accent\",\n    \"avoid\": [\"fake Deloitte logo\", \"invented client logo\", \"neon sci-fi look\", \"one-color green wash\"]\n  },\n  \"output_requirements\": {\n    \"aspect_ratio\": \"16:9\",\n    \"slide_ready\": true,\n    \"leave_space_for_headline\": \"<left, right, top, none>\"\n  }\n}"
+    },
+    {
+      "id": "json-generative-fill",
+      "command": "json-fill",
+      "level": "intermediate",
+      "category": "Image editing",
+      "title": "JSON Generative Fill And Object Removal",
+      "useCase": "Remove objects or fill missing areas while keeping the image natural.",
+      "techniques": [
+        "JSON prompt",
+        "Inpainting",
+        "Mask instructions"
+      ],
+      "prompt": "{\n  \"task\": \"Use generative fill or inpainting on the uploaded image.\",\n  \"mask_or_area\": {\n    \"area_to_edit\": \"<describe exact region or masked area>\",\n    \"edit_type\": \"<remove object, extend background, fill missing area, replace object, repair damage>\",\n    \"replacement_content\": \"<what should appear instead>\"\n  },\n  \"context_to_preserve\": {\n    \"lighting\": \"match surrounding image\",\n    \"perspective\": \"match camera angle and lens\",\n    \"texture\": \"match neighboring surfaces\",\n    \"shadows\": \"preserve realistic shadows\",\n    \"edges\": \"blend cleanly\"\n  },\n  \"do_not_touch\": [\n    \"<faces, hands, product, logos provided by user, text, data, key objects>\"\n  ],\n  \"style_constraints\": {\n    \"realism\": \"high\",\n    \"visual_noise\": \"low\",\n    \"professional_finish\": true\n  },\n  \"quality_gate\": {\n    \"pass_if\": [\n      \"No visible seam around edited area.\",\n      \"Perspective and lighting are consistent.\",\n      \"The viewer cannot tell an object was removed or filled.\"\n    ],\n    \"fail_if\": [\n      \"Warped hands or faces.\",\n      \"Changed text or data.\",\n      \"Unnatural repeated textures.\"\n    ]\n  }\n}"
+    },
+    {
+      "id": "json-social-variant",
+      "command": "json-social-edit",
+      "level": "intermediate",
+      "category": "Image editing",
+      "title": "JSON Social Creative Variant",
+      "useCase": "Adapt a source image into a vibrant social post while staying professional.",
+      "techniques": [
+        "JSON prompt",
+        "Channel adaptation",
+        "Creative variants"
+      ],
+      "prompt": "{\n  \"task\": \"Create a social-media-ready edited image from the uploaded source.\",\n  \"channel\": \"<LinkedIn, Instagram feed, Instagram story, X post, event teaser>\",\n  \"source_image\": {\n    \"main_subject\": \"<person, team, venue, object, visual, screenshot>\",\n    \"preserve\": [\"identity\", \"key message\", \"important visual detail\"],\n    \"remove\": [\"clutter\", \"low-value background\", \"unwanted text\"]\n  },\n  \"creative_direction\": {\n    \"tone\": \"vibrant, easygoing, premium, professional\",\n    \"composition\": \"<centered subject, left text space, full-bleed, editorial crop>\",\n    \"palette\": \"black, white, green focus cue, plus one secondary accent\",\n    \"energy_level\": \"<calm, optimistic, event-like, bold>\"\n  },\n  \"text_handling\": {\n    \"add_text\": false,\n    \"if_text_is_requested\": \"keep text minimal, large, and legible\",\n    \"safe_area\": \"<top, bottom, left, right>\"\n  },\n  \"outputs\": [\n    {\n      \"aspect_ratio\": \"4:5\",\n      \"purpose\": \"LinkedIn feed\"\n    },\n    {\n      \"aspect_ratio\": \"9:16\",\n      \"purpose\": \"Story\"\n    }\n  ],\n  \"avoid\": [\"fake official endorsement\", \"logo recreation\", \"crowded typography\", \"generic stock look\"]\n}"
+    },
+    {
+      "id": "json-report-cover",
+      "command": "json-cover-edit",
+      "level": "intermediate",
+      "category": "Image editing",
+      "title": "JSON Report Cover Image",
+      "useCase": "Edit or extend an image into a report or POV cover visual.",
+      "techniques": [
+        "JSON prompt",
+        "Editorial art direction",
+        "Cover composition"
+      ],
+      "prompt": "{\n  \"role\": \"Editorial art director for a Deloitte India report cover\",\n  \"task\": \"Edit the uploaded image into a strong cover visual.\",\n  \"report_context\": {\n    \"title_or_topic\": \"<report topic>\",\n    \"industry\": \"<industry>\",\n    \"audience\": \"<board, CXO, regulators, internal leadership, clients>\",\n    \"message\": \"<central idea the cover should signal>\"\n  },\n  \"image_edit\": {\n    \"keep\": [\"main subject\", \"authentic visual detail\", \"credible setting\"],\n    \"change\": [\"composition\", \"background clarity\", \"lighting\", \"color focus\", \"negative space\"],\n    \"extend_canvas\": \"<none, top, bottom, left, right, all sides>\",\n    \"cover_safe_space\": \"<where title could sit without a card>\"\n  },\n  \"visual_direction\": {\n    \"style\": \"high-contrast editorial consulting visual\",\n    \"motifs\": [\"data geometry\", \"circular network cue\", \"small green focal point\"],\n    \"palette\": \"mostly neutral with precise green emphasis and one optional secondary accent\"\n  },\n  \"constraints\": [\n    \"No fake logos.\",\n    \"No unreadable tiny text.\",\n    \"No stock-photo cliche.\",\n    \"Do not imply official endorsement beyond supplied assets.\"\n  ],\n  \"qa\": [\n    \"Cover works at thumbnail size.\",\n    \"There is clear space for title and metadata.\",\n    \"The subject matter is recognizable and relevant.\"\n  ]\n}"
+    },
+    {
+      "id": "json-batch-variants",
+      "command": "json-batch-variants",
+      "level": "advanced",
+      "category": "Image editing",
+      "title": "JSON Batch Image Variant System",
+      "useCase": "Generate multiple controlled image-edit variants from one source.",
+      "techniques": [
+        "JSON prompt",
+        "Batch variants",
+        "Design exploration"
+      ],
+      "prompt": "{\n  \"task\": \"Create multiple edited variants from the uploaded image while preserving the locked elements.\",\n  \"source_image\": {\n    \"description\": \"<describe uploaded image>\",\n    \"locked_elements\": [\"<identity>\", \"<product shape>\", \"<important text>\", \"<data>\", \"<composition anchor>\"],\n    \"editable_elements\": [\"background\", \"crop\", \"lighting\", \"color grade\", \"supporting objects\", \"negative space\"]\n  },\n  \"variant_strategy\": {\n    \"number_of_variants\": 4,\n    \"evaluation_criteria\": [\"client readiness\", \"clarity\", \"visual distinctiveness\", \"brand-safe restraint\"],\n    \"constant_across_variants\": [\"subject identity\", \"core message\", \"data integrity\"]\n  },\n  \"variants\": [\n    {\n      \"name\": \"White editorial\",\n      \"direction\": \"bright white canvas, crisp shadows, small green focal point\",\n      \"best_for\": \"proposal or report\"\n    },\n    {\n      \"name\": \"Black stage\",\n      \"direction\": \"black event backdrop, high contrast, restrained color accents\",\n      \"best_for\": \"keynote or launch\"\n    },\n    {\n      \"name\": \"India systems\",\n      \"direction\": \"subtle urban or infrastructure context, data grid overlay, realistic light\",\n      \"best_for\": \"market or sector POV\"\n    },\n    {\n      \"name\": \"Human collaboration\",\n      \"direction\": \"warm professional setting with people in motion, subject remains primary\",\n      \"best_for\": \"change or adoption story\"\n    }\n  ],\n  \"output\": {\n    \"aspect_ratio\": \"<16:9 or 4:5>\",\n    \"return_variant_notes\": true,\n    \"recommend_best_variant\": true\n  }\n}"
+    },
+    {
+      "id": "json-image-qa",
+      "command": "json-image-qa",
+      "level": "advanced",
+      "category": "Image editing",
+      "title": "JSON Image Edit QA Inspector",
+      "useCase": "Review an edited image for artifacts, brand safety, and consulting readiness.",
+      "techniques": [
+        "JSON prompt",
+        "Visual QA",
+        "Red-team"
+      ],
+      "prompt": "{\n  \"role\": \"Image QA reviewer for Deloitte India deliverables\",\n  \"task\": \"Inspect the edited image and identify issues before client or public use.\",\n  \"review_context\": {\n    \"intended_use\": \"<client deck, proposal, report, event, social, internal training>\",\n    \"audience\": \"<client, partner, public, internal>\",\n    \"risk_tolerance\": \"<low, medium, high>\"\n  },\n  \"inspection_checklist\": {\n    \"visual_artifacts\": [\"warping\", \"halos\", \"bad edges\", \"repeated textures\", \"strange shadows\", \"blur\"],\n    \"identity_and_people\": [\"changed face\", \"unnatural hands\", \"skin over-smoothing\", \"incorrect expression\"],\n    \"text_and_data\": [\"changed numbers\", \"misspelled text\", \"fake labels\", \"unreadable text\"],\n    \"brand_and_rights\": [\"fake logo\", \"unapproved mark\", \"misleading endorsement\", \"stock-like cliche\"],\n    \"composition\": [\"crowding\", \"weak focal point\", \"poor crop\", \"insufficient title safe space\"]\n  },\n  \"output_format\": {\n    \"risk_score\": \"0-100\",\n    \"risk_label\": \"Low / Medium / High / Do not use\",\n    \"findings_table\": [\"issue\", \"severity\", \"where visible\", \"fix instruction\"],\n    \"go_no_go\": \"Go / Fix first / Do not use\"\n  },\n  \"fix_prompt\": {\n    \"return_copy_ready_edit_prompt\": true,\n    \"include_only_necessary_changes\": true\n  }\n}"
+    },
+    {
+      "id": "json-slide-hero-edit",
+      "command": "json-slide-hero",
+      "level": "advanced",
+      "category": "Image editing",
+      "title": "JSON Slide Hero Visual Editor",
+      "useCase": "Edit a source image into a full-bleed hero visual for a deck opener.",
+      "techniques": [
+        "JSON prompt",
+        "Hero composition",
+        "Presentation design"
+      ],
+      "prompt": "{\n  \"role\": \"Senior presentation designer for Deloitte India\",\n  \"task\": \"Edit the uploaded image into a full-bleed hero visual for a slide or section opener.\",\n  \"slide_context\": {\n    \"slide_title\": \"<title>\",\n    \"message\": \"<one sentence insight>\",\n    \"deck_type\": \"<proposal, workshop, report, training, leadership meeting>\",\n    \"audience\": \"<client CXO, internal leadership, practitioner team>\"\n  },\n  \"composition\": {\n    \"aspect_ratio\": \"16:9\",\n    \"text_safe_area\": \"<left third, right third, top band, bottom band>\",\n    \"focal_point\": \"<subject or visual anchor>\",\n    \"depth\": \"premium editorial depth, not decorative clutter\",\n    \"next_section_hint\": \"leave subtle visual continuity at bottom edge if used as first viewport\"\n  },\n  \"edits\": [\n    \"Extend or crop image to 16:9 without distorting the subject.\",\n    \"Create enough calm negative space for headline text.\",\n    \"Use black, white, graphite, and a small green focus cue.\",\n    \"Improve clarity, lighting, and contrast.\"\n  ],\n  \"do_not\": [\n    \"Do not place text in the image unless explicitly requested.\",\n    \"Do not create a fake Deloitte logo.\",\n    \"Do not make the image dark, blurry, or purely atmospheric.\",\n    \"Do not hide the actual subject.\"\n  ],\n  \"acceptance_criteria\": [\n    \"Headline would be readable over the safe area.\",\n    \"Subject is recognizable in the first 3 seconds.\",\n    \"Image feels specific to the topic, not generic.\"\n  ]\n}"
+    },
+    {
+      "id": "json-masked-local-edit",
+      "command": "json-local-edit",
+      "level": "advanced",
+      "category": "Image editing",
+      "title": "JSON Masked Local Edit",
+      "useCase": "Specify precise local edits while protecting everything outside the mask.",
+      "techniques": [
+        "JSON prompt",
+        "Masked editing",
+        "Precision constraints"
+      ],
+      "prompt": "{\n  \"task\": \"Perform a precise local edit on only the masked or described area.\",\n  \"edit_scope\": {\n    \"masked_area\": \"<describe mask if no visual mask is supplied>\",\n    \"allowed_changes\": [\"<change 1>\", \"<change 2>\"],\n    \"forbidden_changes\": [\"everything outside mask\", \"faces unless masked\", \"text unless masked\", \"data unless masked\"]\n  },\n  \"local_edit_instruction\": {\n    \"replace_with\": \"<new object, texture, color, material, background detail, cleaned area>\",\n    \"match\": {\n      \"lighting\": true,\n      \"perspective\": true,\n      \"scale\": true,\n      \"shadow\": true,\n      \"grain_or_noise\": true\n    },\n    \"edge_behavior\": \"blend naturally with no visible boundary\"\n  },\n  \"preservation_contract\": {\n    \"outside_mask\": \"pixel-consistent except for natural blending at the boundary\",\n    \"identity\": \"unchanged\",\n    \"important_text\": \"unchanged\",\n    \"composition\": \"unchanged unless requested\"\n  },\n  \"output\": {\n    \"return_single_best_edit\": true,\n    \"if_uncertain\": \"make the smallest plausible edit\",\n    \"qa_summary\": \"list what changed and what was preserved\"\n  }\n}"
+    },
+    {
+      "id": "json-image-to-prompt",
+      "command": "json-image-to-prompt",
+      "level": "advanced",
+      "category": "Image editing",
+      "title": "JSON Reverse Image Edit Brief",
+      "useCase": "Analyze an image and convert it into a reusable edit prompt.",
+      "techniques": [
+        "JSON prompt",
+        "Reverse prompting",
+        "Style extraction"
+      ],
+      "prompt": "{\n  \"role\": \"Visual prompt engineer for Deloitte India creative enablement\",\n  \"task\": \"Analyze the uploaded reference image and create a reusable JSON edit prompt that can produce similar quality from another source image.\",\n  \"analyze\": {\n    \"composition\": true,\n    \"lighting\": true,\n    \"color_palette\": true,\n    \"subject_treatment\": true,\n    \"background_style\": true,\n    \"editing_techniques\": true,\n    \"risks_or_artifacts\": true\n  },\n  \"extract\": {\n    \"style_principles\": [\"<principle 1>\", \"<principle 2>\", \"<principle 3>\"],\n    \"preserve_from_future_source\": [\"identity\", \"core subject\", \"important text or data\"],\n    \"transfer_to_future_edit\": [\"lighting style\", \"composition logic\", \"background mood\", \"color treatment\"]\n  },\n  \"output_prompt_schema\": {\n    \"task\": \"<copy-ready image edit task>\",\n    \"source_image_requirements\": \"<what future source image should contain>\",\n    \"edit_instructions\": [\"<instruction>\"],\n    \"preserve\": [\"<locked element>\"],\n    \"style\": {\n      \"palette\": \"<palette>\",\n      \"mood\": \"<mood>\",\n      \"composition\": \"<composition>\"\n    },\n    \"avoid\": [\"<artifact or style to avoid>\"],\n    \"quality_check\": [\"<acceptance criterion>\"]\n  },\n  \"final_output\": \"Return only valid JSON.\"\n}"
+    }
+  ]
+}
